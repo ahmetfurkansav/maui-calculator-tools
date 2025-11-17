@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="BSM322Odev2.Sayfalar.RenkSeciciSayfasi"
+    Title="Renk Seçici">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+        <!-- Seçim kutusu -->
+        <Picker x:Name="pickerRenk" Title="Renk Seçin" SelectedIndexChanged="pickerRenk_SelectedIndexChanged">
+            <Picker.Items>
+                <x:String>Kırmızı</x:String>
+                <x:String>Yeşil</x:String>
+                <x:String>Mavi</x:String>
+                <x:String>Sarı</x:String>
+            </Picker.Items>
+        </Picker>
+
+        <!-- Arka plan rengi değişen alan -->
+        <Frame x:Name="frameRenk" HeightRequest="200" CornerRadius="10">
+            <Label Text="Arka plan rengi burada değişir."
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+        </Frame>
+
+    </VerticalStackLayout>
+
+</ContentPage>

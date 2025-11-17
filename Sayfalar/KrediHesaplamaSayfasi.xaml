@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="BSM322Odev2.Sayfalar.KrediHesaplamaSayfasi"
+    Title="Kredi Hesaplama">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Kredi türü -->
+            <Label Text="Kredi Türü" />
+            <Picker x:Name="pickerKrediTuru">
+                <Picker.Items>
+                    <x:String>İhtiyaç Kredisi</x:String>
+                    <x:String>Taşıt Kredisi</x:String>
+                    <x:String>Konut Kredisi</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <!-- Tutar -->
+            <Label Text="Kredi Tutarı (TL)" />
+            <Entry x:Name="entryKrediTutari" Keyboard="Numeric"/>
+
+            <!-- Faiz -->
+            <Label Text="Yıllık Faiz Oranı (%)" />
+            <Entry x:Name="entryFaizOrani" Keyboard="Numeric"/>
+
+            <!-- Vade -->
+            <Label Text="Vade (Ay)" />
+            <Slider x:Name="sliderVade" Minimum="1" Maximum="360" Value="12"
+                    ValueChanged="SliderVade_ValueChanged"/>
+            <Label x:Name="labelVade" Text="12 ay" />
+
+            <!-- Hesaplama Butonu -->
+            <Button Text="Hesapla" Clicked="ButtonHesapla_Clicked" />
+
+            <!-- Sonuç -->
+            <Frame Padding="10" BorderColor="Gray">
+                <VerticalStackLayout>
+                    <Label Text="Aylık Taksit:" FontAttributes="Bold"/>
+                    <Label x:Name="labelAylikTaksit" Text="-"/>
+                    <Label Text="Toplam Ödeme:" FontAttributes="Bold" Margin="0,10,0,0"/>
+                    <Label x:Name="labelToplamOdeme" Text="-"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

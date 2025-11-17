@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:sayfalar="clr-namespace:BSM322Odev2.Sayfalar"
+    x:Class="BSM322Odev2.AppShell">
+
+    <!-- Alt menüde gösterilecek sekmeler -->
+    <TabBar>
+        <ShellContent Title="Ana Sayfa" ContentTemplate="{DataTemplate sayfalar:AnaSayfa}" />
+        <ShellContent Title="Kredi Hesapla" ContentTemplate="{DataTemplate sayfalar:KrediHesaplamaSayfasi}" />
+        <ShellContent Title="VKİ Hesapla" ContentTemplate="{DataTemplate sayfalar:VkiHesaplamaSayfasi}" />
+        <ShellContent Title="Renk Seçici" ContentTemplate="{DataTemplate sayfalar:RenkSeciciSayfasi}" />
+    </TabBar>
+</Shell>

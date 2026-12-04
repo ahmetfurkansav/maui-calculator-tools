@@ -6,11 +6,11 @@ namespace BSM322Odev2.Sayfalar
     {
         public KrediHesaplamaSayfasi()
         {
-            InitializeComponent();  // XAML yükleniyor
-            labelVade.Text = $"{(int)sliderVade.Value} ay"; // İlk vade yazdırılıyor
+            InitializeComponent();  // XAML yÃ¼kleniyor
+            labelVade.Text = $"{(int)sliderVade.Value} ay"; // Ä°lk vade yazdÄ±rÄ±lÄ±yor
         }
 
-        // Slider değişince vade etiketini güncelle
+        // Slider deÄŸiÅŸince vade etiketini gÃ¼ncelle
         private void SliderVade_ValueChanged(object sender, ValueChangedEventArgs e)
         {
             labelVade.Text = $"{(int)e.NewValue} ay";
@@ -19,38 +19,38 @@ namespace BSM322Odev2.Sayfalar
         // Hesapla butonu
         private async void ButtonHesapla_Clicked(object sender, EventArgs e)
         {
-            // Girdi doğrulamaları
+            // Girdi doÄŸrulamalarÄ±
             if (pickerKrediTuru.SelectedIndex == -1)
             {
-                await DisplayAlert("Hata", "Kredi türünü seçiniz.", "Tamam");
+                await DisplayAlert("Hata", "Kredi tÃ¼rÃ¼nÃ¼ seÃ§iniz.", "Tamam");
                 return;
             }
 
             if (!decimal.TryParse(entryKrediTutari.Text, out decimal tutar))
             {
-                await DisplayAlert("Hata", "Geçerli tutar giriniz.", "Tamam");
+                await DisplayAlert("Hata", "GeÃ§erli tutar giriniz.", "Tamam");
                 return;
             }
 
             if (!double.TryParse(entryFaizOrani.Text, out double yillikFaiz))
             {
-                await DisplayAlert("Hata", "Faiz oranı hatalı.", "Tamam");
+                await DisplayAlert("Hata", "Faiz oranÄ± hatalÄ±.", "Tamam");
                 return;
             }
 
             int vade = (int)sliderVade.Value;
 
-            // Aylık faiz oranı
+            // AylÄ±k faiz oranÄ±
             double r = yillikFaiz / 12 / 100;
 
-            // Aylık taksit formülü
+            // AylÄ±k taksit formÃ¼lÃ¼
             double aylikTaksit =
                 r == 0 ? (double)tutar / vade :
                 (double)tutar * r / (1 - Math.Pow(1 + r, -vade));
 
             double toplam = aylikTaksit * vade;
 
-            // Sonuçları yaz
+            // SonuÃ§larÄ± yaz
             labelAylikTaksit.Text = $"{aylikTaksit:N2} TL";
             labelToplamOdeme.Text = $"{toplam:N2} TL";
         }

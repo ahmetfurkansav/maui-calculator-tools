@@ -9,18 +9,18 @@ namespace BSM322Odev2.Sayfalar
             InitializeComponent();
         }
 
-        // Picker deðiþince arka plan rengini deðiþtir
+        // Picker deÄŸiÅŸince arka plan rengini deÄŸiÅŸtir
         private void pickerRenk_SelectedIndexChanged(object sender, EventArgs e)
         {
             string secim = pickerRenk.SelectedItem?.ToString();
 
-            // Seçilen renge göre arka planý ayarla
+            // SeÃ§ilen renge gÃ¶re arka planÄ± ayarla
             frameRenk.BackgroundColor = secim switch
             {
-                "Kýrmýzý" => Colors.Red,
-                "Yeþil" => Colors.Green,
+                "KÄ±rmÄ±zÄ±" => Colors.Red,
+                "YeÅŸil" => Colors.Green,
                 "Mavi" => Colors.Blue,
-                "Sarý" => Colors.Yellow,
+                "SarÄ±" => Colors.Yellow,
                 _ => Colors.LightGray
             };
         }

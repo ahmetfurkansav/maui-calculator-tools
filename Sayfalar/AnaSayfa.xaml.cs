@@ -4,7 +4,7 @@ namespace BSM322Odev2.Sayfalar
     {
         public AnaSayfa()
         {
-            InitializeComponent(); // XAML yükleniyor
+            InitializeComponent(); // XAML yÃ¼kleniyor
         }
     }
 }

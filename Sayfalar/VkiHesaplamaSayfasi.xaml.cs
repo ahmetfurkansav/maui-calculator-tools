@@ -5,16 +5,16 @@ namespace BSM322Odev2.Sayfalar
         public VkiHesaplamaSayfasi()
         {
             InitializeComponent();
-            Hesapla(); // Ýlk hesaplama
+            Hesapla(); // Ä°lk hesaplama
         }
 
-        // Slider deðiþince hesapla
+        // Slider deÄŸiÅŸince hesapla
         private void DegerChanged(object sender, ValueChangedEventArgs e)
         {
             Hesapla();
         }
 
-        // VKÝ Hesaplama
+        // VKÄ° Hesaplama
         private void Hesapla()
         {
             double kilo = sliderKilo.Value;
@@ -28,9 +28,9 @@ namespace BSM322Odev2.Sayfalar
 
             labelVki.Text = $"{vki:F2}";
 
-            // VKÝ kategorisi
+            // VKÄ° kategorisi
             string kategori =
-                vki < 18.5 ? "Zayýf" :
+                vki < 18.5 ? "ZayÄ±f" :
                 vki < 25 ? "Normal" :
                 vki < 30 ? "Fazla Kilolu" :
                 "Obez";
